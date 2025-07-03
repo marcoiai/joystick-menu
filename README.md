@@ -5,10 +5,14 @@ SDL3
 SDL3_image
 SDL3_ttf (earlier version used SDL_RenderDebugText)
 
-export DYLD_FRAMEWORK_PATH=./ (here goes path of LD Library on Linux and DYlD Library paths - adjust it's inconsistent)
-./joystick_menu
+Compilando
+joystick_menu.c is the main program
+joystick_menu[n].c is where we can experiment new things
 
-clang list_joysticks.c -o list_joysticks -F/Library/Frameworks -framework SDL3
+clang joystick_menu.c -o joystick_menu -F/Library/Frameworks -framework SDL3
+
+clang joystick_menu.c -o joystick_menu -I/opt/homebrew/include -L/opt/homebrew/lib -lSDL3 -lSDL3_image -lSDL3_ttf -lSDL3_mixer
+
 clang joystick_menu.c -o joystick_menu -I/opt/homebrew/include -L/opt/homebrew/lib -lSDL3 -lSDL3_image -lSDL3_ttf (macOS last to work)
 
 gcc joystick_menu.c -o joystick_menu -I/usr/local/include -L/usr/local/lib -lSDL3 -lSDL3_image

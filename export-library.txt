@@ -1,1 +1,5 @@
-export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib:/usr/local/lib:
+Linux:
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
+macOS:
+export DYLD_LIBRARY_PATH=/opt/homebrew/lib:$DYLD_LIBRARY_PATH
