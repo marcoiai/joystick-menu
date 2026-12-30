@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JM Menu UI - Retro Futuristic MVP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="topbar panel">
+        <div class="brand">
+          <span class="brand-kicker">SELF-HOSTED RETRO HUB</span>
+          <h1>JM MENU // RETRO FUTURE</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="chip" id="liveChip">LIVE CAST: OFF</div>
+          <div class="clock" id="clock"></div>
+        </div>
+      </header>
+
+      <section class="content-grid">
+        <aside class="systems panel" aria-label="Sistemas">
+          <div class="section-title">Sistemas</div>
+          <nav id="systemsList" class="systems-list"></nav>
+        </aside>
+
+        <section class="library panel" aria-label="Biblioteca de ROMs">
+          <div class="library-header">
+            <div>
+              <div class="section-title">Biblioteca</div>
+              <p id="librarySubtitle">Carregando...</p>
+            </div>
+            <label class="search-wrap" for="searchInput">
+              <span>Buscar</span>
+              <input id="searchInput" type="text" placeholder="ex: mario, metal, sonic..." />
+            </label>
+          </div>
+
+          <div id="romsList" class="roms-list" role="listbox" aria-label="Lista de ROMs"></div>
+        </section>
+
+        <aside class="details panel" aria-label="Detalhes da ROM">
+          <div class="section-title">Detalhes</div>
+          <div class="cover-frame" id="coverFrame">
+            <div class="cover-glow"></div>
+            <div class="cover-label" id="coverLabel">SEM CAPA</div>
+          </div>
+          <h2 id="gameTitle">Selecione um jogo</h2>
+          <p id="gameMeta">Escolha um sistema e uma ROM para ver os detalhes.</p>
+          <dl class="meta-grid">
+            <div>
+              <dt>Sistema</dt>
+              <dd id="metaSystem">-</dd>
+            </div>
+            <div>
+              <dt>Formato</dt>
+              <dd id="metaFormat">-</dd>
+            </div>
+            <div>
+              <dt>Tamanho</dt>
+              <dd id="metaSize">-</dd>
+            </div>
+            <div>
+              <dt>Última sessão</dt>
+              <dd id="metaLastPlayed">-</dd>
+            </div>
+          </dl>
+
+          <div class="actions">
+            <button id="launchBtn" class="btn btn-primary">Launch</button>
+            <button id="streamBtn" class="btn btn-secondary">Toggle Live Cast</button>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="statusbar panel" id="statusBar">
+        Pronto. Selecione um sistema.
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
